@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><i class="fas fa-paw"></i> Pet Care Tracker</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard"><i class="fas fa-home"></i> Dashboard</button>
+                <button class="nav-btn" data-section="pets"><i class="fas fa-paw"></i> Pets</button>
+                <button class="nav-btn" data-section="health"><i class="fas fa-heartbeat"></i> Health</button>
+                <button class="nav-btn" data-section="activities"><i class="fas fa-running"></i> Activities</button>
+                <button class="nav-btn" data-section="emergency"><i class="fas fa-first-aid"></i> Emergency</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-bell"></i> Today's Reminders</h3>
+                        <div id="todayReminders" class="reminders-list"></div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-seedling"></i> Seasonal Health Tips</h3>
+                        <div id="seasonalTips" class="tips-content"></div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                        <div id="quickStats" class="stats-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pets Section -->
+            <section id="pets" class="section">
+                <div class="section-header">
+                    <h2>My Pets</h2>
+                    <button id="addPetBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Pet</button>
+                </div>
+                <div id="petsList" class="pets-grid"></div>
+            </section>
+
+            <!-- Health Section -->
+            <section id="health" class="section">
+                <h2>Health Management</h2>
+                <div class="health-tabs">
+                    <button class="tab-btn active" data-tab="vet"><i class="fas fa-stethoscope"></i> Vet Visits</button>
+                    <button class="tab-btn" data-tab="grooming"><i class="fas fa-spa"></i> Grooming</button>
+                    <button class="tab-btn" data-tab="medication"><i class="fas fa-pills"></i> Medication</button>
+                </div>
+                
+                <div id="vet" class="tab-content active">
+                    <div class="section-header">
+                        <h3>Vet Visits</h3>
+                        <button id="addVetBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Visit</button>
+                    </div>
+                    <div id="vetList" class="records-list"></div>
+                </div>
+
+                <div id="grooming" class="tab-content">
+                    <div class="section-header">
+                        <h3>Grooming Schedule</h3>
+                        <button id="addGroomingBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Schedule</button>
+                    </div>
+                    <div id="groomingList" class="records-list"></div>
+                </div>
+
+                <div id="medication" class="tab-content">
+                    <div class="section-header">
+                        <h3>Medication Schedule</h3>
+                        <button id="addMedicationBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Medication</button>
+                    </div>
+                    <div id="medicationList" class="records-list"></div>
+                </div>
+            </section>
+
+            <!-- Activities Section -->
+            <section id="activities" class="section">
+                <h2>Daily Activities</h2>
+                <div class="activities-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-walking"></i> Walk Tracker</h3>
+                        <div id="walkTracker" class="activity-tracker">
+                            <div class="activity-count" id="walkCount">0</div>
+                            <div class="activity-label">Walks Today</div>
+                            <button id="addWalkBtn" class="btn btn-activity"><i class="fas fa-plus"></i> Add Walk</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-gamepad"></i> Playtime Tracker</h3>
+                        <div id="playtimeTracker" class="activity-tracker">
+                            <div class="activity-count" id="playtimeCount">0</div>
+                            <div class="activity-label">Minutes Today</div>
+                            <button id="addPlaytimeBtn" class="btn btn-activity"><i class="fas fa-plus"></i> Add Playtime</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-fire"></i> Activity Streak</h3>
+                        <div id="streakDisplay" class="streak-display">
+                            <div class="streak-count" id="streakCount">0</div>
+                            <div class="streak-label">Day Streak</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="activityHistory" class="activity-history"></div>
+            </section>
+
+            <!-- Emergency Section -->
+            <section id="emergency" class="section">
+                <h2>Emergency Resources</h2>
+                <div class="emergency-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-phone-alt"></i> Emergency Contacts</h3>
+                        <div class="section-header">
+                            <button id="addContactBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add Contact</button>
+                        </div>
+                        <div id="emergencyContacts" class="contacts-list"></div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-first-aid"></i> First Aid Instructions</h3>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="firstAidSearch" placeholder="Search first aid instructions...">
+                        </div>
+                        <div id="firstAidInstructions" class="first-aid-list"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for forms -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
